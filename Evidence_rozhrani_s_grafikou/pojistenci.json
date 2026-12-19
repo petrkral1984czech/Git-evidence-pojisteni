@@ -15,23 +15,9 @@
   },
   {
     "id": 3,
-    "jmeno": "Lada",
-    "prijmeni": "Trojan",
-    "vek": "22",
-    "telefon": "1"
-  },
-  {
-    "id": 4,
-    "jmeno": "Pavlínka",
-    "prijmeni": "Králová",
-    "vek": "18",
-    "telefon": "666 666 666"
-  },
-  {
-    "id": 5,
-    "jmeno": "Polo",
-    "prijmeni": "Polo",
-    "vek": "1",
-    "telefon": "521 468 423"
+    "jmeno": "A",
+    "prijmeni": "A",
+    "vek": "13",
+    "telefon": "123 456 787687"
   }
 ]
