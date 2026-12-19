@@ -9,18 +9,38 @@ class Rozhrani:
         self.app = Flask(__name__)
         self._zaregistruj_routy()
 
-    def _seznam_na_html(self, osoby, prazdny_text):  # mění seznam objektu na HTML kod seznamu pro vložení do vykreslit..., převadí vše na text a formátuje
+    def _seznam_na_html(self, osoby, prazdny_text):
         if not osoby:
             return f"<p>{html.escape(prazdny_text)}</p>"
 
-        polozky = [
-            "<li>"
-            f"{html.escape(str(p.id))} {html.escape(str(p.jmeno))} {html.escape(str(p.prijmeni))}"
-            f" věk: {html.escape(str(p.vek))}, tel: {html.escape(str(p.telefon))}"
-            "</li>"
-            for p in osoby
-        ]
-        return "<ul>" + "".join(polozky) + "</ul>"
+        radky = []
+        for p in osoby:
+            radky.append(
+                "<tr>"
+                f"<td>{html.escape(str(p.id or ''))}</td>"
+                f"<td>{html.escape(str(p.jmeno))}</td>"
+                f"<td>{html.escape(str(p.prijmeni))}</td>"
+                f"<td>{html.escape(str(p.vek))}</td>"
+                f"<td>{html.escape(str(p.telefon))}</td>"
+                "</tr>"
+            )
+
+        hlavicka = (
+            "<thead><tr>"
+            "<th>ID</th>"
+            "<th>Jméno</th>"
+            "<th>Příjmení</th>"
+            "<th>Věk</th>"
+            "<th>Mobilní číslo</th>"
+            "</tr></thead>"
+        )
+        return (
+                '<table class="tabulka-pojistencu">'
+                + hlavicka
+                + "<tbody>"
+                + "".join(radky)
+                + "</tbody></table>"
+        )
 
     def _vykresli(self, obsah=""):  # najde cestu k souboru šablony tj. index.html a do OBSAH vykresly u vyhledat informace pro vypsaní
         cesta_sablony = Path(__file__).resolve().parent / "templates" / self.sablona

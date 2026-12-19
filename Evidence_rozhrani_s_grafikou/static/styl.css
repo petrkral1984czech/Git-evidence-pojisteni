@@ -171,5 +171,20 @@
 }
 
 
+.tabulka-pojistencu {
+    width: 40%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
 
+.tabulka-pojistencu th,
+.tabulka-pojistencu td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+.tabulka-pojistencu th {
+    background: darkred;
+}
 
