@@ -59,9 +59,11 @@ class Rozhrani:
             vek = request.form.get("vek", "").strip()
             telefon_neformatovan = request.form.get("telefon", "").strip().replace(" ", "")
             telefon = f"{telefon_neformatovan[:3]} {telefon_neformatovan[3:6]} {telefon_neformatovan[6:]}"
-            if jmeno and prijmeni and vek.isdigit() and telefon:
+            if jmeno.isalpha() and prijmeni.isalpha() and vek.isdigit() and telefon.isdigit():
                 self.evidence.pridej_pojisteneho(jmeno, prijmeni, vek, telefon)
                 zprava = (f"<p>Pojištěnec {html.escape(jmeno)} {html.escape(prijmeni)} {html.escape(telefon)} byl úspěšně přidán </p>")
+
+
             else:
                 zprava = "<p> Vyplňte prosím platné údaje</p>"
 
